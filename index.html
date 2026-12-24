@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Favorite Marvel Superheroes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1c1c1c;
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #f0131e;
+    }
+
+    .search-box {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .search-box input {
+      width: 300px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 2px solid #f0131e;
+      background-color: #2b2b2b;
+      color: white;
+      outline: none;
+    }
+
+    .heroes {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background-color: #2b2b2b;
+      width: 300px;
+      border-radius: 10px;
+      padding: 15px;
+      border: 2px solid #444;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .hero-card h2 {
+      text-align: center;
+      color: #ffcc00;
+    }
+
+    .hero-card ul {
+      padding-left: 20px;
+    }
+
+    .hero-card li {
+      margin-bottom: 8px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Marvel Superheroes</h1>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search heroes or facts..." onkeyup="searchHeroes()">
+  </div>
+
+  <div class="heroes">
+    <div class="hero-card">
+      <img src="hulk.jpg" alt="Hulk">
+      <h2>Hulk</h2>
+      <p><b>Who he is:</b> Bruce Banner is a brilliant scientist who turns into a giant green monster whenever he gets angry because of gamma radiation.</p>
+      <p><b>Fun facts:</b></p>
+      <ul>
+        <li>The angrier he gets, the stronger he becomes.</li>
+        <li>In his first comics in 1962, Hulk was grey instead of green.</li>
+        <li>When calm, he is one of the smartest people on Earth.</li>
+      </ul>
+    </div>
+
+    <div class="hero-card">
+      <img src="ironman.jpg" alt="Iron Man">
+      <h2>Iron Man</h2>
+      <p><b>Who he is:</b> Tony Stark is a billionaire, genius inventor, and playboy who built a high-tech armor suit to protect the world.</p>
+      <p><b>Fun facts:</b></p>
+      <ul>
+        <li>He built his first suit in captivity out of scrap metal.</li>
+        <li>He has no superpowers — his main weapon is his intellect.</li>
+        <li>He helped assemble and fund the Avengers team.</li>
+      </ul>
+    </div>
+
+    <div class="hero-card">
+      <img src="thor.jpg" alt="Thor">
+      <h2>Thor</h2>
+      <p><b>Who he is:</b> The God of Thunder and prince of Asgard. He fights using his enchanted hammer, Mjolnir.</p>
+      <p><b>Fun facts:</b></p>
+      <ul>
+        <li>Only those who are worthy can lift his hammer.</li>
+        <li>Thor is over 1,500 years old.</li>
+        <li>His comic character is inspired by real Norse mythology.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function searchHeroes() {
+      let input = document.getElementById("searchInput").value.toLowerCase();
+      let cards = document.getElementsByClassName("hero-card");
+
+      for (let i = 0; i < cards.length; i++) {
+        let text = cards[i].innerText.toLowerCase();
+        if (text.includes(input)) {
+          cards[i].style.display = "block";
+        } else {
+          cards[i].style.display = "none";
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
